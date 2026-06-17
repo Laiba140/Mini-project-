@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Jewelry Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">💎 Premium Jewelry Store</div>
+</header>
+
+<section class="hero">
+  <h1>Luxury That Defines You</h1>
+  <p>Gold • Diamond • Royal Collection</p>
+</section>
+
+<section class="products">
+  <h2>Our Collection</h2>
+  <div id="grid"></div>
+</section>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+ const products = [
+  "Diamond Ring","Gold Ring","Silver Ring","Platinum Ring","Royal Ring",
+  "Pearl Necklace","Gold Necklace","Diamond Necklace","Luxury Chain","Royal Chain",
+  "Silver Bracelet","Gold Bracelet","Diamond Bracelet","Charm Bracelet","Royal Bracelet",
+  "Pearl Earrings","Gold Earrings","Diamond Earrings","Hoop Earrings","Stud Earrings",
+  "Wedding Set","Bridal Set","Royal Set","Luxury Set","Classic Set"
+];
+
+const images = [
+"https://images.unsplash.com/photo-1605100804763-247f67b3557e",
+"https://images.unsplash.com/photo-1617038220319-276d3cfab638",
+"https://images.unsplash.com/photo-1603974372039-adc49044b6bd",
+"https://images.unsplash.com/photo-1611652022419-a9419f74343d",
+"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f"
+];
+
+const grid = document.getElementById("grid");
+
+// build products
+products.forEach((name, i)=>{
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const img = images[i % images.length];
+
+  card.innerHTML = `
+    <img src="${img}?auto=format&fit=crop&w=500&q=60">
+    <h3>${name}</h3>
+    <p class="price">$ ${(120 + i*10)}</p>
+    <button onclick="addToCart('${name}')">Add to Cart</button>
+  `;
+
+  grid.appendChild(card);
+});
+
+// toast
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.style.display = "block";
+
+  setTimeout(()=>{
+    t.style.display = "none";
+  },2000);
+}
+
+function addToCart(name){
+  showToast("🛒 " + name + " added to cart");
+} 
+</script>
+</body>
+</html>
